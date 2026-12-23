@@ -14,15 +14,15 @@ const rules = [
   },
   {
     title: 'It checks where the work is going before it moves it.',
-    text: 'A failover onto a standby with no room turns one problem into two. The monitor assesses the standby first and reaches one of four verdicts, and only some of them allow the move.',
+    text: 'A failover with nowhere to go turns one problem into two. No rule moves work unless a standby is there to take it, and none acts while another part of the cluster is already down. When the answer is no, the monitor reports the finding and leaves the cluster alone.',
   },
   {
     title: 'It does not take the command’s word for it.',
-    text: 'After a failover it reads the cluster’s own log to see what happened, because the same node taking the work straight back can look like a success and is not one.',
+    text: 'After a failover it reads the cluster’s own metadata server map until it sees who holds the work, because the same node taking the work straight back can look like a success and is not one.',
   },
   {
     title: 'It writes down what it does.',
-    text: 'Events are appended to a history that is never rewritten, with a dashboard beside it.',
+    text: 'Each action is recorded in PostgreSQL before the command is sent, and if the record cannot be written, nothing is sent. A watchdog alerts if the monitor itself stops.',
   },
 ];
 
@@ -39,7 +39,7 @@ const taken = [
   'The number worth quoting is the outage it removed, not how often it acted.',
 ];
 
-const builtWith = ['Python', 'Fabric/SSH', 'PostgreSQL', 'Grafana', 'pytest'];
+const builtWith = ['Python', 'asyncio', 'asyncssh', 'httpx', 'uv', 'PostgreSQL', 'pytest'];
 ---
 
 <Base title="Case study: the storage self-healing monitor" path="/self-healing/storage" description={lede}>
@@ -67,7 +67,7 @@ const builtWith = ['Python', 'Fabric/SSH', 'PostgreSQL', 'Grafana', 'pytest'];
         </div>
         <div>
           <dt>Built with</dt>
-          <dd>Python, Fabric over SSH, PostgreSQL, Grafana, pytest.</dd>
+          <dd>Python, asyncio, asyncssh, httpx, uv, PostgreSQL, pytest.</dd>
         </div>
       </dl>
     </header>
