@@ -9,7 +9,7 @@
     "site": "https://rodrigopimenta.com",
     "location": "New York, NY (relocating)"
   },
-  "summary": "Backend and platform software engineer (6+ years, Python) who builds systems that keep themselves running: self-healing automation, distributed storage, asyncio services, PostgreSQL, CI/CD. Sets the engineering standards, reviews the code and mentors engineers across a ~12-engineer department. Outside work, builds Terraform-managed platforms on Google Cloud and AWS.",
+  "summary": "Backend, platform and reliability software engineer (6+ years, Python) who builds systems that keep themselves running: self-healing automation, observability, incident response, PostgreSQL, CI/CD. Sets the engineering standards, reviews the code and mentors engineers across a ~12-engineer department. Outside work, builds Terraform-managed platforms on Google Cloud and AWS.",
   "experience": [
     {
       "id": "hughes-network-systems",
@@ -19,11 +19,11 @@
       "dates": "Nov 2021 – Present",
       "bullets": [
         "Escalation point and code-review gate for a ~12-engineer department automating HughesNet's satellite gateways: review ~10 pull requests a week across every repository, own merges to main, and have mentored and onboarded 5 engineers",
-        "Defined the department's engineering standards and built the tooling behind them: introduced continuous integration (Jenkins) with a dev-to-main review flow, PostgreSQL and Grafana. Designed the shared logging entry point used by every script and device module. Standardized email and Teams alerting, and the master tables every alert and self-heal writes to",
+        "On call 24/7 against a 99.9% SLA as lead analyst on infrastructure failure investigations. Rollback owner in change control",
+        "Defined the department's engineering standards and built the tooling behind them: introduced continuous integration (Jenkins) with a dev-to-main review flow, PostgreSQL and Grafana. Standardized observability: designed the shared logging entry point every script and device module uses, email and Teams alerting, and the master tables for alerts and self-heals",
         "Authored the platform's Kubernetes migration design covering 161 scheduled jobs and made the shared library cluster-ready (stdout log collection, service-DNS database routing, unit-tested), on a Patroni-managed high-availability PostgreSQL pair",
-        "Root-caused and eliminated a platform-wide logging defect that silently discarded log records, cutting the log footprint from 19.68 GB to 58 MB and reclaiming ~25 GB in production. Swept all 146 scheduled jobs for the same pattern",
-        "Root-caused two production failures: a 738 MB core dump traced with gdb to an unguarded deserialization path in a vendor gateway component, and a 177-process leak traced to a library deadlock at interpreter teardown. Delivered both as actionable defect reports and shipped the supervision module that closed the leak",
-        "Lead analyst on infrastructure failure investigations, on call 24/7 against a 99.9% SLA. Rollback owner in change control"
+        "Fixed a logging defect that left some logs empty and let others grow without limit: replaced them with one size-capped log per project, cutting log storage from 19.68 GB to 58 MB, and swept all 146 scheduled jobs for the same pattern",
+        "Root-caused two production failures: a 738 MB core dump traced with gdb to an unguarded deserialization path in a vendor gateway component, and a 177-process leak traced to a library deadlock at interpreter teardown. Delivered both as actionable defect reports and shipped the supervision module that closed the leak"
       ]
     },
     {
@@ -73,14 +73,15 @@
       "name": "Ceph Storage Self-Healing Monitor",
       "stack": [
         "Python",
+        "asyncio",
+        "asyncssh",
+        "httpx",
         "uv",
-        "Fabric/SSH",
         "PostgreSQL",
-        "Grafana",
         "pytest"
       ],
       "bullets": [
-        "Replaced a manual on-call recovery that took ~1.5 hours per storage failure, an outage for 40,000–60,000 subscribers about every two weeks on the newest satellite system, with a zero-touch monitor on a 3-minute cron that fails over before service is affected, across 24 storage nodes in 8 clusters. Failover gated by a four-verdict standby-capacity assessment so it never moves into a worse node, outcomes verified against the cluster log to distinguish a real failover from a same-node reclaim. Sole author (6,586 lines, 61 tests)"
+        "Replaced a manual on-call recovery that took ~1.5 hours per storage failure, an outage for 40,000–60,000 subscribers about every two weeks on the newest satellite system, with a zero-touch monitor on a 3-minute cron that fails over before service is affected, across 24 storage nodes in 8 clusters. Never fails over without a standby available, confirms each failover from the cluster's own metadata server map, and has a watchdog that alerts if the monitor stops. Sole author (7,338 lines, 208 tests)"
       ]
     },
     {
@@ -119,7 +120,7 @@
     },
     {
       "school": "Pathrise",
-      "location": "Remote",
+      "location": "",
       "degree": "Software Engineering Fellowship: algorithms, data structures, technical interviewing",
       "dates": "Jan 2021 – Nov 2021"
     }
@@ -138,8 +139,8 @@
       "items": "Google Cloud (Cloud Run, Pub/Sub, BigQuery), AWS (VPC, IAM), Redis, PostgreSQL (Patroni HA), Grafana"
     },
     {
-      "label": "Systems",
-      "items": "Distributed Systems, REST APIs, Linux/RHEL, Docker, Kubernetes, Ceph, gdb/core dumps, 24/7 on-call"
+      "label": "Systems & Reliability",
+      "items": "Distributed Systems, REST APIs, Linux/RHEL, Docker, Kubernetes, Ceph, observability, 24/7 on-call"
     },
     {
       "label": "AI Tooling",
